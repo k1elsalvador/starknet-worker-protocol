@@ -1,0 +1,12 @@
+[package]
+name = "job_interface"
+version = "0.1.0"
+edition = "2024_07"
+description = "IScheduledJob: the shared trait for scheduled-job contracts served by starknet-job-worker."
+license = "Apache-2.0"
+repository = "https://github.com/k1elsalvador/starknet-worker-protocol"
+
+[dependencies]
+starknet = "2.20.0"
+
+[lib]

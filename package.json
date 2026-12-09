@@ -1,0 +1,101 @@
+{
+  "name": "starknet-worker-protocol",
+  "version": "0.1.0",
+  "description": "Shared wire protocol for the K1 Starknet job worker and its viewers: Nostr kinds, v1/v2 envelopes, error codes, Job/Receipt types, SNIP-12 helpers, pinned per-chain constants, ABI fixtures and test vectors.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k1elsalvador/starknet-worker-protocol.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./kinds": {
+      "types": "./dist/kinds.d.ts",
+      "default": "./dist/kinds.js"
+    },
+    "./envelope": {
+      "types": "./dist/envelope.d.ts",
+      "default": "./dist/envelope.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "default": "./dist/errors.js"
+    },
+    "./job": {
+      "types": "./dist/job.d.ts",
+      "default": "./dist/job.js"
+    },
+    "./methods": {
+      "types": "./dist/methods.d.ts",
+      "default": "./dist/methods.js"
+    },
+    "./status": {
+      "types": "./dist/status.d.ts",
+      "default": "./dist/status.js"
+    },
+    "./snip12": {
+      "types": "./dist/snip12.d.ts",
+      "default": "./dist/snip12.js"
+    },
+    "./avnu": {
+      "types": "./dist/avnu.d.ts",
+      "default": "./dist/avnu.js"
+    },
+    "./pragma": {
+      "types": "./dist/pragma.d.ts",
+      "default": "./dist/pragma.js"
+    },
+    "./constants": {
+      "types": "./dist/constants/index.d.ts",
+      "default": "./dist/constants/index.js"
+    },
+    "./nostr": {
+      "types": "./dist/nostr/index.d.ts",
+      "default": "./dist/nostr/index.js"
+    },
+    "./fixtures/*.json": "./fixtures/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "fixtures",
+    "cairo/Scarb.toml",
+    "cairo/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "peerDependencies": {
+    "nostr-tools": "^2.24.1",
+    "starknet": "^10.8.0"
+  },
+  "peerDependenciesMeta": {
+    "nostr-tools": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@scure/bip32": "^2.4.0",
+    "@scure/bip39": "^2.4.0",
+    "@types/node": "^22.10.0",
+    "nostr-tools": "^2.24.3",
+    "starknet": "^10.8.0",
+    "typescript": "~6.0.2"
+  }
+}

@@ -1,0 +1,408 @@
+{
+ "classHash": "0x93efcd7508e33269b9469c693935660c65c37bf43ec7e9ef692aa9fd55e05f",
+ "addresses": {
+  "SN_MAIN": "0x03ea2a07a13b899994c25da0ff2c68815468a4e4cc00a3eb8b15be94000631d0",
+  "SN_SEPOLIA": "0x5c99688ad95e9a8edb7f17bdb4ec1c0a89858359fc47db6b432cfe62a74742e"
+ },
+ "fetchedWith": "starknet_getClass (block latest) on 2026-12-08",
+ "abi": [
+  {
+   "type": "impl",
+   "name": "HTLC",
+   "interface_name": "starknet_htlc::interface::IHTLC"
+  },
+  {
+   "type": "struct",
+   "name": "core::integer::u256",
+   "members": [
+    {
+     "name": "low",
+     "type": "core::integer::u128"
+    },
+    {
+     "name": "high",
+     "type": "core::integer::u128"
+    }
+   ]
+  },
+  {
+   "type": "struct",
+   "name": "starknet_htlc::htlc::HTLC::Order",
+   "members": [
+    {
+     "name": "fulfilled_at",
+     "type": "core::integer::u128"
+    },
+    {
+     "name": "initiator",
+     "type": "core::starknet::contract_address::ContractAddress"
+    },
+    {
+     "name": "redeemer",
+     "type": "core::starknet::contract_address::ContractAddress"
+    },
+    {
+     "name": "initiated_at",
+     "type": "core::integer::u128"
+    },
+    {
+     "name": "timelock",
+     "type": "core::integer::u128"
+    },
+    {
+     "name": "amount",
+     "type": "core::integer::u256"
+    },
+    {
+     "name": "secret_hash",
+     "type": "[core::integer::u128; 2]"
+    }
+   ]
+  },
+  {
+   "type": "interface",
+   "name": "starknet_htlc::interface::IHTLC",
+   "items": [
+    {
+     "type": "function",
+     "name": "token",
+     "inputs": [],
+     "outputs": [
+      {
+       "type": "core::starknet::contract_address::ContractAddress"
+      }
+     ],
+     "state_mutability": "view"
+    },
+    {
+     "type": "function",
+     "name": "get_order",
+     "inputs": [
+      {
+       "name": "order_id",
+       "type": "core::felt252"
+      }
+     ],
+     "outputs": [
+      {
+       "type": "starknet_htlc::htlc::HTLC::Order"
+      }
+     ],
+     "state_mutability": "view"
+    },
+    {
+     "type": "function",
+     "name": "initiate",
+     "inputs": [
+      {
+       "name": "redeemer",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "timelock",
+       "type": "core::integer::u128"
+      },
+      {
+       "name": "amount",
+       "type": "core::integer::u256"
+      },
+      {
+       "name": "secret_hash",
+       "type": "[core::integer::u128; 2]"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "initiate_with_destination_data",
+     "inputs": [
+      {
+       "name": "redeemer",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "timelock",
+       "type": "core::integer::u128"
+      },
+      {
+       "name": "amount",
+       "type": "core::integer::u256"
+      },
+      {
+       "name": "secret_hash",
+       "type": "[core::integer::u128; 2]"
+      },
+      {
+       "name": "destination_data",
+       "type": "core::array::Array::<core::felt252>"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "initiate_on_behalf",
+     "inputs": [
+      {
+       "name": "initiator",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "redeemer",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "timelock",
+       "type": "core::integer::u128"
+      },
+      {
+       "name": "amount",
+       "type": "core::integer::u256"
+      },
+      {
+       "name": "secret_hash",
+       "type": "[core::integer::u128; 2]"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "initiate_on_behalf_with_destination_data",
+     "inputs": [
+      {
+       "name": "initiator",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "redeemer",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "timelock",
+       "type": "core::integer::u128"
+      },
+      {
+       "name": "amount",
+       "type": "core::integer::u256"
+      },
+      {
+       "name": "secret_hash",
+       "type": "[core::integer::u128; 2]"
+      },
+      {
+       "name": "destination_data",
+       "type": "core::array::Array::<core::felt252>"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "initiate_with_signature",
+     "inputs": [
+      {
+       "name": "initiator",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "redeemer",
+       "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+       "name": "timelock",
+       "type": "core::integer::u128"
+      },
+      {
+       "name": "amount",
+       "type": "core::integer::u256"
+      },
+      {
+       "name": "secret_hash",
+       "type": "[core::integer::u128; 2]"
+      },
+      {
+       "name": "valid_until",
+       "type": "core::integer::u128"
+      },
+      {
+       "name": "signature",
+       "type": "core::array::Array::<core::felt252>"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "redeem",
+     "inputs": [
+      {
+       "name": "order_id",
+       "type": "core::felt252"
+      },
+      {
+       "name": "secret",
+       "type": "[core::integer::u32; 8]"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "refund",
+     "inputs": [
+      {
+       "name": "order_id",
+       "type": "core::felt252"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    },
+    {
+     "type": "function",
+     "name": "instant_refund",
+     "inputs": [
+      {
+       "name": "order_id",
+       "type": "core::felt252"
+      },
+      {
+       "name": "signature",
+       "type": "core::array::Array::<core::felt252>"
+      }
+     ],
+     "outputs": [],
+     "state_mutability": "external"
+    }
+   ]
+  },
+  {
+   "type": "constructor",
+   "name": "constructor",
+   "inputs": [
+    {
+     "name": "token",
+     "type": "core::starknet::contract_address::ContractAddress"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "name": "starknet_htlc::interface::events::Initiated",
+   "kind": "struct",
+   "members": [
+    {
+     "name": "order_id",
+     "type": "core::felt252",
+     "kind": "key"
+    },
+    {
+     "name": "secret_hash",
+     "type": "[core::integer::u128; 2]",
+     "kind": "data"
+    },
+    {
+     "name": "amount",
+     "type": "core::integer::u256",
+     "kind": "data"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "name": "starknet_htlc::interface::events::Redeemed",
+   "kind": "struct",
+   "members": [
+    {
+     "name": "order_id",
+     "type": "core::felt252",
+     "kind": "key"
+    },
+    {
+     "name": "secret_hash",
+     "type": "[core::integer::u128; 2]",
+     "kind": "data"
+    },
+    {
+     "name": "secret",
+     "type": "[core::integer::u32; 8]",
+     "kind": "data"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "name": "starknet_htlc::interface::events::Refunded",
+   "kind": "struct",
+   "members": [
+    {
+     "name": "order_id",
+     "type": "core::felt252",
+     "kind": "key"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "name": "starknet_htlc::interface::events::InitiatedWithDestinationData",
+   "kind": "struct",
+   "members": [
+    {
+     "name": "order_id",
+     "type": "core::felt252",
+     "kind": "key"
+    },
+    {
+     "name": "secret_hash",
+     "type": "[core::integer::u128; 2]",
+     "kind": "data"
+    },
+    {
+     "name": "amount",
+     "type": "core::integer::u256",
+     "kind": "data"
+    },
+    {
+     "name": "destination_data",
+     "type": "core::array::Array::<core::felt252>",
+     "kind": "data"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "name": "starknet_htlc::htlc::HTLC::Event",
+   "kind": "enum",
+   "variants": [
+    {
+     "name": "Initiated",
+     "type": "starknet_htlc::interface::events::Initiated",
+     "kind": "nested"
+    },
+    {
+     "name": "Redeemed",
+     "type": "starknet_htlc::interface::events::Redeemed",
+     "kind": "nested"
+    },
+    {
+     "name": "Refunded",
+     "type": "starknet_htlc::interface::events::Refunded",
+     "kind": "nested"
+    },
+    {
+     "name": "InitiatedWithDestinationData",
+     "type": "starknet_htlc::interface::events::InitiatedWithDestinationData",
+     "kind": "nested"
+    }
+   ]
+  }
+ ]
+}
